@@ -5,11 +5,11 @@ import matplotlib.animation as animation
 
 PORT    = "COM3"
 FRAME   = 512
-PKT     = 2 + FRAME * 2          # garso kadras: AA 55 + duomenys
-DBG_LEN = 2 + 4 + 4 + 1          # debug paketas: AA 56 + float + float + uint8
-SHOW    = 3200                   # 0,2 s esant 16 kHz
+PKT     = 2 + FRAME * 2          
+DBG_LEN = 2 + 4 + 4 + 1          
+SHOW    = 3200                   
 FS      = 16000
-HIST    = 100                    # 10 s debug istorijos (100 ms žingsnis)
+HIST    = 100                    
 
 ser = serial.Serial(PORT, 115200, timeout=0.01)
 buf = bytearray()
@@ -23,14 +23,14 @@ def read_packets():
     global ch0, ch1, speech
     buf.extend(ser.read(8192))
     while len(buf) >= 2:
-        if buf[0] == 0xAA and buf[1] == 0x55:            # garso kadras
+        if buf[0] == 0xAA and buf[1] == 0x55:            
             if len(buf) < PKT:
                 return
             data = np.frombuffer(bytes(buf[2:PKT]), dtype="<u2")
             del buf[:PKT]
             ch0 = np.concatenate((ch0, data[0::2]))[-SHOW:]
             ch1 = np.concatenate((ch1, data[1::2]))[-SHOW:]
-        elif buf[0] == 0xAA and buf[1] == 0x56:          # debug paketas
+        elif buf[0] == 0xAA and buf[1] == 0x56:          
             if len(buf) < DBG_LEN:
                 return
             rms, thr, sp = struct.unpack_from("<ffB", buf, 2)
@@ -38,7 +38,7 @@ def read_packets():
             rms_h.append(rms)
             thr_h.append(thr)
             speech = sp
-        else:                                            # nesinchronizuota: ieškome kitos antraštės
+        else:                                            
             j = buf.find(b"\xAA", 1)
             if j < 0:
                 del buf[:-1]
