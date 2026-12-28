@@ -1,0 +1,8 @@
+C:/Users/ZavDo/Downloads/SlopV2/SlopV2/Core/Src/main.c:87:5:main	24	static
+C:/Users/ZavDo/Downloads/SlopV2/SlopV2/Core/Src/main.c:158:6:SystemClock_Config	88	static
+C:/Users/ZavDo/Downloads/SlopV2/SlopV2/Core/Src/main.c:200:6:HAL_ADC_ConvHalfCpltCallback	16	static
+C:/Users/ZavDo/Downloads/SlopV2/SlopV2/Core/Src/main.c:201:6:HAL_ADC_ConvCpltCallback	16	static
+C:/Users/ZavDo/Downloads/SlopV2/SlopV2/Core/Src/main.c:203:13:send_frame	24	static
+C:/Users/ZavDo/Downloads/SlopV2/SlopV2/Core/Src/main.c:213:13:pot_set	24	static
+C:/Users/ZavDo/Downloads/SlopV2/SlopV2/Core/Src/main.c:224:13:vad_process	64	static
+C:/Users/ZavDo/Downloads/SlopV2/SlopV2/Core/Src/main.c:263:6:Error_Handler	4	static,ignoring_inline_asm

@@ -1,0 +1,8 @@
+C:/Users/ZavDo/Downloads/SlopV2/SlopV2/Core/Src/main.c:87:5:main	6
+C:/Users/ZavDo/Downloads/SlopV2/SlopV2/Core/Src/main.c:158:6:SystemClock_Config	3
+C:/Users/ZavDo/Downloads/SlopV2/SlopV2/Core/Src/main.c:200:6:HAL_ADC_ConvHalfCpltCallback	1
+C:/Users/ZavDo/Downloads/SlopV2/SlopV2/Core/Src/main.c:201:6:HAL_ADC_ConvCpltCallback	1
+C:/Users/ZavDo/Downloads/SlopV2/SlopV2/Core/Src/main.c:203:13:send_frame	3
+C:/Users/ZavDo/Downloads/SlopV2/SlopV2/Core/Src/main.c:213:13:pot_set	2
+C:/Users/ZavDo/Downloads/SlopV2/SlopV2/Core/Src/main.c:224:13:vad_process	11
+C:/Users/ZavDo/Downloads/SlopV2/SlopV2/Core/Src/main.c:263:6:Error_Handler	1
