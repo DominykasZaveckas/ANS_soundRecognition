@@ -62,7 +62,7 @@ extern USBD_HandleTypeDef hUsbDeviceFS;
 static float   noise_floor = 5.0f;   // prisitaikantis triukšmo lygis (ADC vnt.)
 static uint8_t speech = 0;
 static uint8_t on_cnt = 0, off_cnt = 0;
-volatile float dbg_rms = 0, dbg_thr = 0;   // žiūrėti Live Expressions
+volatile float dbg_rms = 0, dbg_thr = 0;   
 static uint32_t dbg_tick = 0;
 static uint8_t  dbg_pkt[11];
 /* USER CODE END PV */
@@ -203,7 +203,7 @@ void HAL_ADC_ConvCpltCallback(ADC_HandleTypeDef *h)     { full_ready = 1; }
 static void send_frame(const uint16_t *src)
 {
     USBD_CDC_HandleTypeDef *hcdc = (USBD_CDC_HandleTypeDef*)hUsbDeviceFS.pClassData;
-    if (hcdc == NULL || hcdc->TxState != 0) return;   // USB užimtas arba neprijungtas, kadras praleidžiamas
+    if (hcdc == NULL || hcdc->TxState != 0) return;   
 
     tx_pkt[0] = 0xAA;
     tx_pkt[1] = 0x55;
@@ -214,13 +214,13 @@ static void pot_set(uint8_t ch, uint16_t val)
 {
     if (val > 256) val = 256;
     uint8_t tx[2];
-    tx[0] = (uint8_t)((ch << 4) | ((val >> 8) & 0x03));   // adresas | komanda 00 (write) | D9:D8
+    tx[0] = (uint8_t)((ch << 4) | ((val >> 8) & 0x03));   
     tx[1] = (uint8_t)(val & 0xFF);
     HAL_GPIO_WritePin(POT_CS_GPIO_Port, POT_CS_Pin, GPIO_PIN_RESET);
     HAL_SPI_Transmit(&hspi1, tx, 2, 10);
     HAL_GPIO_WritePin(POT_CS_GPIO_Port, POT_CS_Pin, GPIO_PIN_SET);
 }
-// src: FRAME atskaitų, perpintų [IN0, IN1, IN0, IN1, ...]
+
 static void vad_process(const uint16_t *src)
 {
     const int N = FRAME / 2;
@@ -250,7 +250,7 @@ static void vad_process(const uint16_t *src)
         pot_set(1, POT_10K);
     } else if (speech && off_cnt >= 40) {  // ~640 ms tylos
         speech = 0;
-        pot_set(0, POT_10K); // buvo 100k
+        pot_set(0, POT_100K);
         pot_set(1, POT_10K);
     }
 }
